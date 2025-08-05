@@ -19,7 +19,7 @@ CryptoSentinel is a sleek, responsive web app that combines **live cryptocurrenc
 
 ## 🌐 Live Preview
 
-> Add GitHub Pages / Netlify / Vercel link here
+>(https://github.com/sujay-0-dev/CryptoSentinel/deployments/github-pages)
 
 ## 📦 Installation
 
