@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoSentinel - Elite Crypto Gaming Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <div class="container">
+        <!-- Header with Gaming Elements -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-glow">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="title-section">
+                        <h1>CRYPTO<span class="highlight">SENTINEL</span></h1>
+                        <p class="subtitle">Elite Trading Command Center</p>
+                    </div>
+                </div>
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <span>Level 42</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <span>Streak: 7</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <span>Elite Trader</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Enhanced Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="cryptoSearch" placeholder="Search cryptocurrency...">
+                </div>
+                <div class="currency-dropdown">
+                    <select id="currencySelect">
+                        <option value="usd">USD ($)</option>
+                        <option value="eur">EUR (€)</option>
+                        <option value="gbp">GBP (£)</option>
+                        <option value="jpy">JPY (¥)</option>
+                        <option value="btc">BTC (₿)</option>
+                        <option value="eth">ETH (Ξ)</option>
+                    </select>
+                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </div>
+                <button id="searchBtn" class="search-btn">
+                    <span>SCAN</span>
+                    <i class="fas fa-rocket"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Market Overview Dashboard -->
+        <section class="market-overview">
+            <h2><i class="fas fa-chart-line"></i> Market Command Center</h2>
+            <div class="overview-grid">
+                <div class="overview-card fear-greed">
+                    <h3>Fear & Greed Index</h3>
+                    <div class="fear-greed-meter">
+                        <div class="meter-bg">
+                            <div class="meter-fill" id="fearGreedFill"></div>
+                        </div>
+                        <div class="meter-value" id="fearGreedValue">50</div>
+                    </div>
+                    <div class="meter-label" id="fearGreedLabel">Neutral</div>
+                </div>
+                <div class="overview-card market-cap">
+                    <h3>Total Market Cap</h3>
+                    <div class="big-number" id="totalMarketCap">$2.1T</div>
+                    <div class="change-indicator" id="marketCapChange">+2.5%</div>
+                </div>
+                <div class="overview-card dominance">
+                    <h3>BTC Dominance</h3>
+                    <div class="dominance-chart">
+                        <div class="dominance-bar">
+                            <div class="dominance-fill" id="btcDominanceFill"></div>
+                        </div>
+                        <div class="dominance-value" id="btcDominanceValue">45.2%</div>
+                    </div>
+                </div>
+                <div class="overview-card volume">
+                    <h3>24h Volume</h3>
+                    <div class="big-number" id="totalVolume">$89.5B</div>
+                    <div class="volume-bars">
+                        <div class="volume-bar"></div>
+                        <div class="volume-bar"></div>
+                        <div class="volume-bar"></div>
+                        <div class="volume-bar"></div>
+                        <div class="volume-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Top Gainers/Losers -->
+            <section class="gainers-losers">
+                <div class="section-header">
+                    <h2><i class="fas fa-trophy"></i> Battle Arena</h2>
+                    <div class="toggle-buttons">
+                        <button class="toggle-btn active" data-type="gainers">Top Gainers</button>
+                        <button class="toggle-btn" data-type="losers">Top Losers</button>
+                    </div>
+                </div>
+                <div class="loading" id="gainersLoading">
+                    <div class="cyber-loader"></div>
+                    <span>Scanning markets...</span>
+                </div>
+                <div class="gainers-grid" id="gainersGrid"></div>
+            </section>
+
+            <!-- Enhanced Crypto Prices Section -->
+            <section class="crypto-prices">
+                <div class="section-header">
+                    <h2><i class="fas fa-coins"></i> Portfolio Tracker</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+                <div class="loading" id="pricesLoading">
+                    <div class="cyber-loader"></div>
+                    <span>Loading portfolio...</span>
+                </div>
+                <div class="crypto-grid" id="cryptoGrid"></div>
+            </section>
+
+            <!-- Advanced Charts Section -->
+            <section class="charts-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-area"></i> Technical Analysis Hub</h2>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-period="7">7D</button>
+                        <button class="chart-btn" data-period="30">30D</button>
+                        <button class="chart-btn" data-period="90">90D</button>
+                        <button class="chart-btn" data-period="365">1Y</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="technical-indicators">
+                    <div class="indicator">
+                        <span class="indicator-label">RSI (14)</span>
+                        <span class="indicator-value" id="rsiValue">65.2</span>
+                        <div class="indicator-bar">
+                            <div class="indicator-fill rsi-fill"></div>
+                        </div>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">MACD</span>
+                        <span class="indicator-value bullish" id="macdValue">Bullish</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">Support</span>
+                        <span class="indicator-value" id="supportValue">$42,150</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">Resistance</span>
+                        <span class="indicator-value" id="resistanceValue">$45,800</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced News & Sentiment Section -->
+            <section class="news-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-satellite-dish"></i> Intelligence Feed</h2>
+                    <div class="sentiment-summary">
+                        <div class="sentiment-meter">
+                            <div class="sentiment-arc">
+                                <div class="sentiment-needle" id="sentimentNeedle"></div>
+                            </div>
+                            <div class="sentiment-score" id="overallSentiment">Neutral</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sentiment-overview">
+                    <div class="sentiment-card positive">
+                        <div class="sentiment-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="sentiment-data">
+                            <span class="sentiment-label">Bullish</span>
+                            <span class="sentiment-count" id="positiveCount">0</span>
+                        </div>
+                        <div class="sentiment-progress">
+                            <div class="progress-fill positive-fill" id="positiveProgress"></div>
+                        </div>
+                    </div>
+                    <div class="sentiment-card neutral">
+                        <div class="sentiment-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="sentiment-data">
+                            <span class="sentiment-label">Neutral</span>
+                            <span class="sentiment-count" id="neutralCount">0</span>
+                        </div>
+                        <div class="sentiment-progress">
+                            <div class="progress-fill neutral-fill" id="neutralProgress"></div>
+                        </div>
+                    </div>
+                    <div class="sentiment-card negative">
+                        <div class="sentiment-icon">
+                            <i class="fas fa-skull-crossbones"></i>
+                        </div>
+                        <div class="sentiment-data">
+                            <span class="sentiment-label">Bearish</span>
+                            <span class="sentiment-count" id="negativeCount">0</span>
+                        </div>
+                        <div class="sentiment-progress">
+                            <div class="progress-fill negative-fill" id="negativeProgress"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="loading" id="newsLoading">
+                    <div class="cyber-loader"></div>
+                    <span>Gathering intelligence...</span>
+                </div>
+                <div class="news-grid" id="newsGrid"></div>
+            </section>
+        </main>
+
+        <!-- Achievement Notifications -->
+        <div class="achievement-container" id="achievementContainer"></div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 CryptoSentinel Elite. Powered by Advanced Market Intelligence.</p>
+                <div class="footer-stats">
+                    <span>Last Update: <span id="lastUpdate">--:--</span></span>
+                    <span>•</span>
+                    <span>Status: <span class="status-online">ONLINE</span></span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="sentiment.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
